@@ -29,21 +29,21 @@ def extract_movie_details(movie_link):
             if len(divs) > 1:
                 target_div = divs[1]
                 
-                # Encontrando o título do filme
+                
                 title_tag = target_div.find('h1')
                 if title_tag:
                     title = title_tag.find('span').get_text()
                 
-                # Encontrando a data de lançamento
+                
                 date_tag = target_div.find('a', href=lambda href: href and 'releaseinfo' in href)
                 if date_tag:
                     date = date_tag.get_text().strip()
                 
-                # Encontrando a classificação do filme
+               
                 rating_tag = movie_soup.find('div', attrs={'data-testid': 'hero-rating-bar__aggregate-rating__score'})
                 rating = rating_tag.get_text() if rating_tag else None
                 
-                # Encontrando a sinopse do filme
+                
                 plot_tag = movie_soup.find('span', attrs={'data-testid': 'plot-xs_to_m'})
                 plot_text = plot_tag.get_text().strip() if plot_tag else None
                 
@@ -65,12 +65,12 @@ def extract_movies(soup):
 def main():
     start_time = time.time()
 
-    # IMDB Most Popular Movies - 100 movies
+   
     popular_movies_url = 'https://www.imdb.com/chart/moviemeter/?ref_=nv_mv_mpm'
     response = requests.get(popular_movies_url, headers=headers)
     soup = BeautifulSoup(response.content, 'html.parser')
 
-    # Main function to extract the 100 movies from IMDB Most Popular Movies
+  
     extract_movies(soup)
 
     end_time = time.time()
